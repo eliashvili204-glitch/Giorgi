@@ -262,14 +262,6 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min
     </div>
   </div>
 
-  <!-- CLOSED -->
-  <div id="closed-section" style="display:none;">
-    <div style="text-align:center;padding:60px 24px 40px;">
-      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);margin-bottom:14px;">See You Tomorrow</div>
-      <div style="font-size:13px;color:var(--text-dim);line-height:1.8;">Day 1 has concluded.<br>Conference resumes<br><strong>Sunday, June 14 at 10:00 AM.</strong></div>
-    </div>
-  </div>
-
   <!-- WORKSHOP -->
   <div id="workshop-section" class="workshop-wrap" style="display:none;">
     <div class="workshop-container">
@@ -508,7 +500,7 @@ const AGENDA = [
    title:"Chairs: Giorgi Riabinkin | Shrinika Satishkumar", session:"day1_s2b_hdr", isHeader:true},
 
   {id:22, time:"", speaker:"Rare case of Varicella-Zoster Virus meningoencephalomyelitis in a patient with systemic sclerosis",
-   title:"Anna Vashakidze, Mariam Baghuashvili\nDavid Tvildiani Medical University, Georgia\nSupervisor: Lana Sukhitashvili, MD, Caucasus Medical Center, Georgia",
+   title:"Anna Vashakidze, Mariam Baghuashvili\nDavid Tvildiani Medical School, Georgia\nSupervisor: Lana Sukhitashvili, MD, Caucasus Medical Center, Georgia",
    session:"day1_s2b"},
   {id:23, time:"", speaker:"Supraventricular tachycardia as an uncommon presentation of dengue myocarditis",
    title:"Syeda Fatima Zehra, Sakshi Sharma\nDavid Tvildiani Medical University, Georgia\nSupervisor: Tamar Gaprindashvili, MD, PhD(c), David Tvildiani Medical University, Bokhua Memorial Cardiovascular Center, Georgia",
@@ -520,7 +512,7 @@ const AGENDA = [
    title:"Sai Sravya Sahini, Leticia El-Boutty\nUniversity of Georgia, Georgia\nSupervisor: Ekaterine Cherkezishvili, MD, University of Georgia, Georgia",
    session:"day1_s2b"},
   {id:26, time:"", speaker:"Advances in lipid nanoparticle-enhanced SARS-CoV-2 mRNA vaccine delivery vs conventional approaches",
-   title:"Faazil Mohmadrafi Mansuri, David Tvildiani Medical University, Georgia; Muhammad Barakat, Caucasus International University, Georgia / MEDICA Research Investigation Hadath, Lebanon; Drishti Kansara, Daniel Barakat, Aaryaa Jadhav, Insha Khan, Kavya Gaur, Shreya Patil, Georgian-American University, Georgia / MEDICA Research Investigation Hadath, Lebanon\nSupervisor: Giorgi Mgeladze, MD, Georgian American University, Georgia",
+   title:"Faazil Mohmadrafi Mansuri, David Tvildiani Medical University, Georgia; Mohammad Barakat, Caucasus International University, Georgia / INSPECT-LB, Lebanon; Drishti Kansara, Daniel Barakat, Aarya Jadhav, Insha Khan, Kavya Gaur, Shreya Patil, Georgian-American University, Georgia\nSupervisor: Giorgi Mgeladze, MD, Georgian American University, Georgia",
    session:"day1_s2b"},
   {id:27, time:"", speaker:"Severe Maternal Complications of Infectious COVID-19: Distinguishing Viral Impact from HELLP Syndrome",
    title:"Anna Kvernadze, Ana Abelova, Nia Lazishvili\nDavid Tvildiani Medical University, Georgia\nSupervisor: Gvantsa Kharaishvili, MD, PhD, David Tvildiani Medical University, Georgia  |  Palacky University Olomouc, Czech Republic",
@@ -568,7 +560,7 @@ let currentId = 4, speakerStartedAt = Date.now();
 let currentEpoch = 1;
 let audTimerInterval = null;
 let chatOpen = false, fbOpen = false, unread = 0;
-let aiEnabled = true, showCountdown = false, showWorkshop = false, showClosed = false;
+let aiEnabled = true, showCountdown = false, showWorkshop = false;
 let cdInterval = null;
 let pageEnterTime = Date.now();
 let heartbeatInterval = null;
@@ -636,14 +628,12 @@ function handleEpochChange(newEpoch) {
 // ════════════════════════════════════════════
 function applyTopSlot() {
   const cdActive = showCountdown && CONF_START.getTime() > Date.now();
-  const closedActive = showClosed && !cdActive;
-  const wsActive = showWorkshop && !cdActive && !closedActive;
+  const wsActive = showWorkshop && !cdActive;
 
   document.getElementById('countdown-section').style.display = cdActive ? 'block' : 'none';
-  document.getElementById('closed-section').style.display    = closedActive ? 'block' : 'none';
   document.getElementById('workshop-section').style.display  = wsActive ? 'block' : 'none';
-  document.getElementById('now-section').style.display  = (cdActive || closedActive) ? 'none' : 'block';
-  document.getElementById('next-section').style.display = (cdActive || closedActive) ? 'none' : 'block';
+  document.getElementById('now-section').style.display  = cdActive ? 'none' : 'block';
+  document.getElementById('next-section').style.display = cdActive ? 'none' : 'block';
 
   if (cdActive) {
     if (!cdInterval) { tickCountdown(); cdInterval = setInterval(tickCountdown, 1000); }
@@ -1037,7 +1027,7 @@ window.addEventListener('load', async () => {
     sb = supabase.createClient(SB_URL, SB_KEY);
     const { data, error } = await withTimeout(
       sb.from('live_state')
-        .select('current_id,speaker_started_at,ai_enabled,show_countdown,show_workshop,show_closed,current_epoch')
+        .select('current_id,speaker_started_at,ai_enabled,show_countdown,show_workshop,current_epoch')
         .eq('id', 1).single(),
       8000
     );
@@ -1059,7 +1049,6 @@ window.addEventListener('load', async () => {
     if (data.ai_enabled     != null) aiEnabled    = Boolean(data.ai_enabled);
     if (data.show_countdown != null) showCountdown = Boolean(data.show_countdown);
     if (data.show_workshop  != null) showWorkshop  = Boolean(data.show_workshop);
-    if (data.show_closed   != null) showClosed   = Boolean(data.show_closed);
 
     const storedEmail = localStorage.getItem('syssa_workshop_email');
     if (storedEmail) participantEmail = storedEmail;
@@ -1104,7 +1093,7 @@ function startApp() {
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'live_state' }, async p => {
       try {
         const { data: f } = await sb.from('live_state')
-          .select('current_id,speaker_started_at,ai_enabled,show_countdown,show_workshop,show_closed,current_epoch')
+          .select('current_id,speaker_started_at,ai_enabled,show_countdown,show_workshop,current_epoch')
           .eq('id', 1).single();
         if (f) {
           currentId        = f.current_id;
@@ -1113,7 +1102,6 @@ function startApp() {
           if (f.ai_enabled     != null) { aiEnabled    = Boolean(f.ai_enabled); updateAIIcon(); }
           if (f.show_countdown != null) showCountdown = Boolean(f.show_countdown);
           if (f.show_workshop  != null) showWorkshop  = Boolean(f.show_workshop);
-          if (f.show_closed   != null) showClosed   = Boolean(f.show_closed);
           applyTopSlot();
         }
       } catch(e) { if (p.new && p.new.current_id) currentId = p.new.current_id; }
@@ -1426,8 +1414,6 @@ function buildSystemPrompt() {
   return `You are the official AI Assistant for the XI International Conference "Infection at the Crossroads" at Margot Old Tbilisi. Help participants with agenda, organization, certificates, and any conference questions.
 
 Event name: "XI International Conference — Infection at the Crossroads" — June 13–14, 2026, Margot Old Tbilisi, Georgia.
-Venue address: 27 Ketevan Dedofali Avenue, Tbilisi (Avlabari district). No parking available on-site.
-WiFi password: Margot2025
 
 CONFERENCE STATUS: ${beforeConf
     ? `NOT STARTED. Begins June 13, 2026 at 09:00 AM Tbilisi time. Time remaining: approximately ${timeUntil}.`
@@ -1437,20 +1423,12 @@ ${beforeConf
     ? 'If asked who is speaking or who is next, explain the conference has not started yet and share the time remaining.'
     : `Live data:\n- Current speaker: ${cur ? cur.speaker : '—'}\n- Current topic: ${cur ? (cur.title.split('\n')[0] || '') : '—'}\n- Next speaker: ${nxt ? nxt.speaker : 'Conference Concluded'}\n- Next topic: ${nxt ? (nxt.title.split('\n')[0] || '') : '—'}`}
 
-Day 1 (June 13): Registration 09:00–10:00 · Opening Ceremony 10:00–10:45 · Session I (Surgical & Multisystemic Complications) 10:45–12:10 · Coffee Break 12:10–12:30 · Session IIA (Neuro-Infectious & Neuroinflammatory) 12:30–13:40 · Lunch + Poster Presentations 13:40–14:40 · Session IIB (Viral Infections) 14:40–16:00 · Panel Discussion (all session speakers answer audience questions together) + Closing Day 1.
-Day 2 (June 14): Workshop AI Literacy 10:00–10:30 · Session III (Reproductive, GI, Endocrine) 10:30–12:00 · Coffee Break 11:00–11:30 · Keynote Antibiotic Resistance 12:00–12:40 · Closing Ceremony & Certificate Distribution 12:40–13:00.
+Day 1 (June 13): Registration 09:00–10:00 · Opening Ceremony 10:00–10:45 · Session I (Surgical & Multisystemic Complications) 10:45–12:10 · Coffee Break 12:10–12:30 · Session IIA (Neuro-Infectious & Neuroinflammatory) 12:30–13:40 · Lunch + Posters 13:40–14:40 · Session IIB (Viral Infections) 14:40–16:00 · Panel Q&A + Closing.
+Day 2 (June 14): Workshop AI Literacy 10:00–10:30 · Session III (Reproductive, GI, Endocrine) 10:30–12:00 · Coffee Break 11:00–11:30 · Keynote Antibiotic Resistance 12:00–12:40 · Closing Ceremony 12:40–13:00.
 
 Key FAQ:
 - Registration: June 13, 09:00 AM sharp.
-- Certificates: emailed within 24h after QR check-out on day 2. BOTH days are mandatory — attendance on Day 1 AND Day 2 is required for a certificate. QR check-in and check-out on both days are mandatory.
-- Badges: must be worn on Day 2 — this is mandatory.
-- Poster presentations: take place during the lunch break on Day 1 (13:40–14:40).
-- Panel discussion: at the end of Day 1, ALL session speakers come on stage together and the audience asks them questions — individual Q&A per speaker is not done separately.
-- Food & drinks: lunch and coffee breaks are complimentary — no payment required.
-- WiFi: network password is Margot2025.
-- Parking: no parking available at the venue. Use public transport or taxi.
-- Venue address: 27 Ketevan Dedofali Avenue, Tbilisi (Avlabari).
-- DTMU students: university absence is counted as excused/official for DTMU participants attending the conference.
+- Certificates: emailed within 24h after QR check-out on day 2. Both QR check-in and check-out on both days are mandatory.
 - WiFi/room issues: direct to on-site organizing team.
 - Platform created by Giorgi Eliashvili.
 - Working language: English.
