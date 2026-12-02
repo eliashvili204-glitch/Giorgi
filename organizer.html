@@ -1,6 +1,3 @@
-bash
-
-cat > /home/claude/organizer.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,67 +235,110 @@ const SB_URL = 'https://wxhaukichoycniioakbo.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4aGF1a2ljaG95Y25paW9ha2JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDkxMjMsImV4cCI6MjA5NTIyNTEyM30.TEnZNISEzaCpGsj7liO4v6ihXgvyL8PnWwkHIP525Kw';
 
 // ════════════════════════════════════════════
-//  AGENDA — from participant app (exact match)
+//  AGENDA — 6 December 2026 (ids match participant app 1–32)
 // ════════════════════════════════════════════
 const AGENDA = [
 
-  // ── DAY 1 ────────────────────────────────────────────────────────────────
+  {id:1,  time:"09:00\u201310:00", speaker:"Registration", title:"", session:"d_pre", isBreak:true},
 
-  {id:1,  time:"09:00\u201310:00", speaker:"Registration",                                                                     title:"",                                                                                                                                                                                                           session:"day1_pre",    isBreak:true},
-  {id:2,  time:"10:00\u201310:45", speaker:"Opening Ceremony & Welcome Remarks",                                               title:"Nino Tabagari, MD, PhD \u00b7 Mariam Chubinidze \u00b7 Interest Group Leads\nTekla Tsabadze (SIGA) \u00b7 Shreya Mane (GIGA) \u00b7 Ana Bechvaia (CIGA) \u00b7 Anna Kvernadze (IMIG) \u00b7 Kora Chakhava (SIGN)", session:"day1_open"},
+  {id:2,  time:"10:00\u201310:20", speaker:"Opening Ceremony",
+   title:"Chairpersons: David Diasamidze; Tako Sadunashvili\nWelcome address: Nino Tabagari, MD, PhD, Dean, David Tvildiani Medical University",
+   session:"d_open"},
 
-  // Session I — Surgical & Multisystemic Complications of Infection
-  {id:3,  time:"10:45\u201312:10", speaker:"SESSION I \u2014 Surgical & Multisystemic Complications of Infection",            title:"Chairs: Guram Beridze | Nana Megrelidze",                                                                                                                                                                   session:"day1_s1_hdr", isHeader:true},
-  {id:4,  time:"",                 speaker:"Ekaterine Tvildiani",                                                              title:"Type II Necrotizing Fasciitis of Upper Extremity Following Firework Injury\nDTMU \u00b7 Sup: Vakhtang Pirpilashvili, MD, PhD \u2014 Municipal Hospital of Pirmasens, Germany",                              session:"day1_s1"},
-  {id:5,  time:"",                 speaker:"Arnav Ambokar",                                                                    title:"Pyoderma Gangrenosum as a Chronic Non-Healing Leg Ulcer Managed with Multimodal Therapy and PRF Dressings\nUniversity of Georgia \u00b7 Sup: Dnyanesh Mhatre, MD \u2014 Dr. Mhatre Skin and Laser Clinic, India", session:"day1_s1"},
-  {id:6,  time:"",                 speaker:"Parvin Mozafari",                                                                  title:"Bacteriophage Therapy for Multidrug-Resistant Diabetic Foot Infections\nUniversity of Georgia \u00b7 Sup: Nino Lomidze, MD, PhD",                                                                         session:"day1_s1"},
-  {id:7,  time:"",                 speaker:"Lakshya Pruthi, Mokshika Sharma",                                                  title:"Rare Overlap of Dengue and Malaria Complicated by a Leukemoid-Like Response\nDTMU \u00b7 Sup: Lika Khelashvili, MD",                                                                                    session:"day1_s1"},
-  {id:8,  time:"",                 speaker:"Gisoo Farhani, Roshanak Jafarirouzbahani",                                         title:"Surgical Complications of Dengue Infection: A Multisystemic Perspective\nUniversity of Georgia / New Vision University \u00b7 Sup: Irma Kibrotsashvili, MD",                                              session:"day1_s1"},
-  {id:9,  time:"",                 speaker:"Saba Akhaladze, Anna Japaridze",                                                   title:"An Unusual Etiology for Overwhelming Post-Splenectomy Infection\nDTMU \u00b7 Sup: Natia Utmelidze, MD \u2014 Pineo Medical Ecosystem",                                                                  session:"day1_s1"},
-  {id:10, time:"",                 speaker:"Nutsa Tsagareli, Vikrant Ghulaxe",                                                 title:"Diagnostic Challenges of Dobrava Hantavirus Infection with Multiorgan Involvement in Georgia\nTbilisi State Medical University \u00b7 Sup: Teona Buachidze, MD \u2014 Todua Clinic",                       session:"day1_s1"},
+  {id:3,  time:"10:20\u201310:30", speaker:"Nobel Prize Discoveries: From Breakthrough Science to Modern Medicine",
+   title:"Speaker: Mariam Chubinidze, President of Students\u2019 and Young Scientists\u2019 Scientific Association (SYSSA)",
+   session:"d_nobel"},
 
-  {id:11, time:"12:10\u201312:30", speaker:"Coffee Break",                                                                     title:"",                                                                                                                                                                                                           session:"day1_break1", isBreak:true},
+  {id:4,  time:"10:30\u201311:00", speaker:"What Is New in the Management of Spinal Muscular Atrophy",
+   title:"Invited Keynote Speaker: Nana (Nino) Tatishvili, MD, PhD\nPresident of Georgian Association of Child Neurology and Neurosurgery \u00b7 Professor at David Tvildiani Medical University, Head of Neurology department",
+   session:"d_sma", isKeynote:true},
 
-  // Session IIA — Neuro-Infectious & Neuroinflammatory Diseases
-  {id:12, time:"12:30\u201313:40", speaker:"SESSION IIA \u2014 Neuro-Infectious & Neuroinflammatory Diseases",                title:"Chairs: Natalia Shergelashvili | Sanchit Dhanda",                                                                                                                                                              session:"day1_s2a_hdr",isHeader:true},
-  {id:13, time:"",                 speaker:"Ana Bechvaia, Ketevan Tchitchinadze",                                              title:"Rare Case of Neurocysticercosis in Georgia\nDTMU \u00b7 Sup: Eka Chkhartishvili, MD, PhD",                                                                                                                 session:"day1_s2a"},
-  {id:14, time:"",                 speaker:"Lizi Odisharia, Nia Tavadze, Irakli Chutkerashvili",                               title:"Validation of Georgian-Translated Neuropsychological Instruments for Infectious Disease-Associated Encephalopathy\nDTMU \u00b7 Sup: Tamar Macharadze, MD, PhD",                                             session:"day1_s2a"},
-  {id:15, time:"",                 speaker:"Lisa Osepashvili, Nino Beridze, Gvantsa Chkhikvadze",                              title:"Inflammation and Infection in the Development of Psychosis and Other Psychiatric Diseases\nDTMU \u00b7 Sup: Mariam Chelidze, MD",                                                                         session:"day1_s2a"},
-  {id:16, time:"",                 speaker:"Tanishqa Hivre",                                                                   title:"Late-Onset Psychosis in a 77-Year-Old Male with Neurosyphilis\nDTMU \u00b7 Sup: Shama Shah, MD",                                                                                                           session:"day1_s2a"},
-  {id:17, time:"",                 speaker:"Davit Abuladze",                                                                   title:"Redefining the Classic Paradigm: Anti-NMDA Receptor Encephalitis in a Young Male\nDTMU \u00b7 Sup: Teona Shatirishvili, MD, PhD \u2014 M. Iashvili Children's Hospital",                                  session:"day1_s2a"},
-  {id:18, time:"",                 speaker:"Sakshi Sharma, Yuvraj Pathria",                                                    title:"Dual LGI1-CASPR2 Positive Autoimmune Limbic Encephalitis in a 15-Year-Old Female\nDTMU \u00b7 Sup: Tatia Aprasidze, MD, PhD \u2014 M. Iashvili Children's Hospital",                                     session:"day1_s2a"},
-  {id:19, time:"",                 speaker:"Barbare Lezhava, Mariam Khrustali",                                                title:"A Rare Case of Lemi\u00e8re\u2019s Syndrome in a Pediatric Patient\nDTMU \u00b7 Sup: Teona Shatirishvili, MD, PhD \u2014 M. Iashvili Children's Central Hospital",                                      session:"day1_s2a"},
+  {id:5,  time:"11:00\u201311:15", speaker:"Advances in Neurobiology",
+   title:"Speaker: Tamar Macharadze, MD, PhD\u00b9\u02d2\u00b2\u02d2\u00b3\n\u00b9Professor at David Tvildiani Medical University; \u00b2Department Systems Physiology of Learning, Leibniz Institute for Neurobiology, Magdeburg, Germany; \u00b3Otto-von-Guericke Universitaet Magdeburg, Center for Behavioral Brain Sciences, Magdeburg, Germany",
+   session:"d_neuro"},
 
-  {id:20, time:"13:40\u201314:40", speaker:"Lunch Break \u2014 Poster Presentations",                                          title:"Evaluators: Liza Goderdzishvili, MD, PhD(c) \u00b7 Aleksandre Ramishvili, MD, PhD(c)",                                                                                                                             session:"day1_lunch",  isBreak:true},
+  {id:6,  time:"11:15\u201311:45", speaker:"Coffee Break", title:"", session:"d_break1", isBreak:true},
 
-  // Session IIB — Emerging Complications of Viral Infections
-  {id:21, time:"14:40\u201316:00", speaker:"SESSION IIB \u2014 Emerging Complications of Viral Infections",                   title:"Chairs: Giorgi Riabinkin | Shrinika Satishkumar",                                                                                                                                                                  session:"day1_s2b_hdr",isHeader:true},
-  {id:22, time:"",                 speaker:"Anna Vashakidze, Mariam Baghuashvili",                                             title:"Rare Case of Varicella-Zoster Virus Meningoencephalomyelitis in a Patient with Systemic Sclerosis\nDTMU \u00b7 Sup: Lana Sukhitashvili, MD \u2014 Caucasus Medical Center",                                  session:"day1_s2b"},
-  {id:23, time:"",                 speaker:"Syeda Fatima Zehra, Sakshi Sharma",                                                title:"Supraventricular Tachycardia as an Uncommon Presentation of Dengue Myocarditis\nDTMU \u00b7 Sup: Tamar Gaprindashvili, MD, PhD(c) \u2014 Bokhua Memorial Cardiovascular Center",                        session:"day1_s2b"},
-  {id:24, time:"",                 speaker:"Madiha Mirza",                                                                     title:"Measles and COVID-19: Epidemiological Disruption, Immune Dysregulation, and Long-Term Neurological Sequelae\nUniversity of Georgia \u00b7 Sup: Venera Mchedlishvili, MD",                                    session:"day1_s2b"},
-  {id:25, time:"",                 speaker:"Sai Sravya Sahini, Leticia El-Boutty",                                             title:"Elevated Cytokine Levels During Acute COVID-19 and Persistent Immune Dysregulation After Recovery\nUniversity of Georgia \u00b7 Sup: Ekaterine Cherkezishvili, MD",                                        session:"day1_s2b"},
-  {id:26, time:"",                 speaker:"Faazil Mohmadrafi Mansuri et al.",                                                 title:"Advances in Lipid Nanoparticle-Enhanced SARS-CoV-2 mRNA Vaccine Delivery vs Conventional Approaches\nDTMU / Georgian-American University \u00b7 Sup: Giorgi Mgeladze, MD",                                  session:"day1_s2b"},
-  {id:27, time:"",                 speaker:"Anna Kvernadze, Ana Abelova, Nia Lazishvili",                                      title:"Severe Maternal Complications of Infectious COVID-19: Distinguishing Viral Impact from HELLP Syndrome\nDTMU \u00b7 Sup: Gvantsa Kharaishvili, MD, PhD \u2014 DTMU / Palacky University Olomouc",               session:"day1_s2b"},
-  {id:28, time:"",                 speaker:"Panel Discussion (Q&A) \u2014 Closing Day 1",                                      title:"",                                                                                                                                                                                                           session:"day1_close"},
+  {id:7,  time:"11:45\u201313:15", speaker:"SESSION I \u2014 Case Reports",
+   title:"", session:"d_s1_hdr", isHeader:true},
 
-  // ── DAY 2 ────────────────────────────────────────────────────────────────
+  {id:8,  time:"11:45\u201312:00", speaker:"Williams\u2013Beuren Syndrome Coexistence with Langerhans Cell Histiocytosis: A Case Report",
+   title:"Author: Ekaterine Chitishvili\u00b9 | Supervisor: Tamar Atanasovi, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 M. Iashvili Children\u2019s Central Hospital, Tbilisi, Georgia",
+   session:"d_s1"},
+  {id:9,  time:"12:00\u201312:15", speaker:"Chronic Recurrent Multifocal Osteomyelitis: A Diagnostic Challenge Mimicking Axial Spondyloarthritis \u2014 A Case Report",
+   title:"Authors: Mariam Lomidze\u00b9, Nino Kalandadze\u00b9 | Supervisor: Gvantsa Jajanidze, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 M. Iashvili Children\u2019s Central Hospital, Tbilisi, Georgia",
+   session:"d_s1"},
+  {id:10, time:"12:15\u201312:30", speaker:"Beyond Seizures: Antibody-Negative Autoimmune Encephalitis in a Six-Year-Old Child with Significant Functional Recovery",
+   title:"Authors: Syed Rehan Quadri\u00b9, Sidrah Anwar\u00b9 | Supervisor: Tata Samkharadze, MD\u00b2\u02d2\u00b3\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 M. Iashvili Children\u2019s Central Hospital, Tbilisi, Georgia; \u00b3 Georgian-American Clinic, Tbilisi, Georgia",
+   session:"d_s1"},
+  {id:11, time:"12:30\u201312:45", speaker:"Proteus Syndrome, Below-the-Knee Amputation of the Right Lower Extremity: A Case Report",
+   title:"Author: Owais Khademi\u00b9 | Supervisor: Gvantsa Kharaishvili, MD, PhD\u00b9\u02d2\u00b2\n\u00b9 Palack\u00fd University Olomouc, Olomouc, Czech Republic; \u00b2 David Tvildiani Medical University, Tbilisi, Georgia",
+   session:"d_s1"},
+  {id:12, time:"12:45\u201313:00", speaker:"ELANE-Associated Neutropenia: A Rare Clinical Case from Georgia Highlighting Diagnostic Challenges and Therapeutic Management",
+   title:"Authors: Keti Mamulashvili\u00b9, Tamar Aptarashvili\u00b2 | Supervisor: Teimuraz Melikidze, MD, PhD\u00b3\n\u00b9 European University, Tbilisi, Georgia; \u00b2 Petre Shotadze Tbilisi Medical Academy, Tbilisi, Georgia; \u00b3 LLC \u201cChildren\u2019s Medical Center \u2013 Mziuri Medi\u201d, Tbilisi, Georgia",
+   session:"d_s1"},
+  {id:13, time:"13:00\u201313:15", speaker:"Ultrarare MSMO1 Deficiency: Expansion of the Clinical Phenotype",
+   title:"Authors: Anna Partsvania\u00b9, Otar Eminashvili\u00b9 | Supervisor: Teona Shatirishvili, MD, PhD\u00b9\u02d2\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 M. Iashvili Children\u2019s Central Hospital, Tbilisi, Georgia",
+   session:"d_s1"},
 
-  {id:29, time:"10:00\u201310:30", speaker:"WORKSHOP \u2014 AI Literacy for Future Physicians",                                title:"Mariam Katcheishvili, MD, PhD(c) \u2014 David Tvildiani Medical University, Georgia",                                                                                                                            session:"day2_ws"},
+  {id:14, time:"13:15\u201314:15", speaker:"Lunch Break", title:"", session:"d_lunch", isBreak:true},
 
-  // Session III
-  {id:30, time:"10:30\u201312:00", speaker:"SESSION III \u2014 Infection, Inflammation & Autoimmunity in Reproductive, Gastrointestinal, and Endocrine Disease", title:"Chairs: Elene Imnaishvili | Nino Tsivadze",                                                                                                                             session:"day2_s3_hdr", isHeader:true},
-  {id:31, time:"",                 speaker:"Ganesh Narayanan, Rithika Neroth Tharian, Zarah Tanko Keziah Dauda",              title:"Placental Tropism in Gestational Psittacosis: A New Understanding of a Deadly Zoonotic Disease\nDTMU \u00b7 Sup: Tamar Badurashvili, MD \u2014 Hepa Clinic",                                               session:"day2_s3"},
-  {id:32, time:"",                 speaker:"Safa Mohammed Saleem, Syeda Fatima Zehra",                                        title:"Ovarian Tuberculosis Masquerading as Ovarian Malignancy\nTSMU / DTMU \u00b7 Sup: Tinatin Kutchukhidze, MD \u2014 New Vision University",                                                                    session:"day2_s3"},
-  {id:33, time:"",                 speaker:"Tuta Piyush",                                                                      title:"Intestinal Tuberculosis Mimicking Crohn\u2019s Disease: A Diagnostic Challenge\nDTMU \u00b7 Sup: Nino Sordia, MD",                                                                                       session:"day2_s3"},
+  {id:15, time:"14:15\u201314:45", speaker:"Infantile Epileptic Spasms Syndrome - Genetics, treatment, strategy and survival.",
+   title:"Invited Speaker: Ulviyya Guliyeva, MD, PhDc\u00b9\u02d2\u00b2\n\u00b9MediClub Hospital; \u00b2LIV BonaDea Hospital",
+   session:"d_inv2"},
 
-  {id:34, time:"11:00\u201311:30", speaker:"Coffee Break",                                                                     title:"",                                                                                                                                                                                                           session:"day2_break",  isBreak:true},
+  {id:16, time:"14:45\u201316:15", speaker:"SESSION II \u2014 Literature Reviews",
+   title:"Chairpersons: Mariam Begiashvili | Kashish Tak", session:"d_s2_hdr", isHeader:true},
 
-  {id:35, time:"",                 speaker:"Raja Basil Adeel",                                                                 title:"Daptomycin-Associated Eosinophilic Colitis: A Novel Extrapulmonary Manifestation\nUniversity of Georgia \u00b7 Sup: Giorgi Chilingarashvili, MD, MSc \u2014 Nazareth Hospital, USA",                       session:"day2_s3b"},
-  {id:36, time:"",                 speaker:"Keya Baliga, Rajvi Soni",                                                         title:"Rare Case of Autoimmune Polyendocrine Syndrome Type 2 with Progressive Endocrine Dysfunction and Vitiligo\nSEU Georgian National University \u00b7 Sup: Nino Turashvili, MD \u2014 Vakhtang Bochorishvili Medical Center", session:"day2_s3b"},
+  {id:17, time:"14:45\u201315:00", speaker:"Pediatric Autoimmune Neuropsychiatric Disorders Associated with Streptococcal Infections (PANDAS): Current Evidence and Controversies",
+   title:"Author: Ketevan Akhobadze\u00b9 | Supervisor: Mariam Chelidze, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 Todua Clinic, Tbilisi, Georgia",
+   session:"d_s2"},
+  {id:18, time:"15:00\u201315:15", speaker:"Acute Intermittent Porphyria vs. Guillain\u2013Barr\u00e9 Syndrome: Key Clinical Clues for Early Differentiation",
+   title:"Authors: Hassan Dehaini\u00b9, Laura Jaber\u00b9 | Supervisor: Nina Filippova, MD, PhD\u00b9\n\u00b9 BAU International University, Batumi, Georgia",
+   session:"d_s2"},
+  {id:19, time:"15:15\u201315:30", speaker:"Birt\u2013Hogg\u2013Dub\u00e9 Syndrome: An Underrecognized Hereditary Tumor Predisposition Syndrome",
+   title:"Author: Sotiria Triantafyllidi\u00b9 | Supervisor: Gvantsa Kharaishvili, MD, PhD\u00b9\u02d2\u00b2\n\u00b9 Palack\u00fd University Olomouc, Olomouc, Czech Republic; \u00b2 David Tvildiani Medical University, Tbilisi, Georgia",
+   session:"d_s2"},
+  {id:20, time:"15:30\u201315:45", speaker:"Somatic CAG Expansion and Huntingtin Lowering: Two Therapeutic Fronts in Huntington\u2019s Disease",
+   title:"Author: Fuad Mustafayev\u00b9 | Supervisor: Ketevan Dundua, MD, PhD\u00b9\n\u00b9 BAU International University, Batumi, Georgia",
+   session:"d_s2"},
+  {id:21, time:"15:45\u201316:00", speaker:"Accessibility of Rare Disease Diagnostics and Treatment in Georgia: A Documentary Analysis of State Funding and Healthcare Service Organization",
+   title:"Authors: Mariam Umekashvili\u00b9, Bachana Aptsiauri, MD\u00b9 | Supervisors: Ivliane Surmava, MD, PhDc\u00b9, Irine Zarnadze, MD, MPH, PhD\u00b9\n\u00b9 Tbilisi State Medical University, Tbilisi, Georgia",
+   session:"d_s2"},
+  {id:22, time:"16:00\u201316:15", speaker:"Beyond the Gut: Unusual Presentations and Diagnostic Challenges in Whipple Disease",
+   title:"Author: Tuta Piyush\u00b9 | Supervisor: Mikheil Kartvelishvili, MD\u00b9\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia",
+   session:"d_s2"},
 
-  {id:37, time:"12:00\u201312:40", speaker:"Tea Kakabadze, MD, PhD \u00b7 Tengiz Tsertsvadze",                                 title:"Antibiotic Resistance and Stewardship Strategy\nDTMU / Infectious Diseases, AIDS and Clinical Immunology Research Center, Georgia",                                                                                  session:"day2_panel",  isKeynote:true},
+  {id:23, time:"16:15\u201316:45", speaker:"POSTER PRESENTATIONS",
+   title:"", session:"d_post_hdr", isHeader:true},
 
-  {id:38, time:"12:40\u201313:00", speaker:"Closing Ceremony",                                                                 title:"Closing Ceremony & Certificate Distribution",                                                                                                                                                                session:"day2_close"},
+  {id:24, time:"", speaker:"Poster 1 \u2014 Fibrolamellar Hepatocellular Carcinoma in a Young Adult",
+   title:"Authors: Elisabed Kejeradze\u00b9, Tekla Tsabadze\u00b9 | Supervisor: Tamta Makharadze, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 Multiprofile Clinic Consilium Medulla, Tbilisi, Georgia",
+   session:"d_post"},
+  {id:25, time:"", speaker:"Poster 2 \u2014 Chemotherapy-Induced Sarcoid-Like Reaction Masking as Metastatic Pseudo-Progression",
+   title:"Authors: Nino Meskhishvili\u00b9, Mariam Mkheidze\u00b9 | Supervisor: Tamar Esakia, MD\u00b2\u02d2\u00b3\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 Tbilisi State Medical University, Tbilisi, Georgia; \u00b3 Todua Clinic, Department of Oncology, Tbilisi, Georgia",
+   session:"d_post"},
+  {id:26, time:"", speaker:"Poster 3 \u2014 The Importance of Diagnostic Reassessment: Dopa-Responsive Dystonia Misdiagnosed as Cerebral Palsy",
+   title:"Authors: Tako Sadunashvili\u00b9, Nini Vashakidze\u00b9 | Supervisors: Teona Shatirishvili, MD, PhD\u00b2, Merab Gurgenidze, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 M. Iashvili Children\u2019s Central Hospital, Tbilisi, Georgia",
+   session:"d_post"},
+  {id:27, time:"", speaker:"Poster 4 \u2014 Beyond the \u201cMS Default\u201d: A Literature Review and Stepwise Approach to Rare Neuro-Inflammatory Mimics",
+   title:"Author: Natalia Shergelashvili\u00b9 | Supervisor: Lisette Dominguez, D.O.\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 OhioHealth Riverside Methodist Hospital, Department of Neurology, Division of Neuroimmunology, Columbus, Ohio, USA",
+   session:"d_post"},
+  {id:28, time:"", speaker:"Poster 5 \u2014 Idiopathic Hypoparathyroidism With Reproductive Dysfunction and Hashimoto Thyroiditis: A Diagnostic Challenge",
+   title:"Authors: Mariam Pirashvili\u00b9, Mariam Megrelidze\u00b9 | Supervisor: Ani Pruidze, MD\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 Leadermed Clinic, Tbilisi, Georgia",
+   session:"d_post"},
+  {id:29, time:"", speaker:"Poster 6 \u2014 Neuromyelitis Optica Spectrum Disorder Presenting as Bulbar Dysfunction and Respiratory Failure: A Case Report",
+   title:"Authors: Jinang Dhirenkumar Shah\u00b9, Harshitha Basavaraj Majigoudar\u00b9 | Supervisor: Marulashresta G. D., MBBS\u00b2\n\u00b9 David Tvildiani Medical University, Tbilisi, Georgia; \u00b2 S. S. Institute of Medical Sciences and Research Centre (DNB General Medicine), Davangere, Karnataka, India",
+   session:"d_post"},
+  {id:30, time:"", speaker:"Poster Evaluator",
+   title:"Aleksandre Ramishvili, MD, PhDc\u00b9\n\u00b9 David Tvildiani Medical University",
+   session:"d_post"},
+
+  {id:31, time:"16:45\u201317:00", speaker:"Closing of the Conference", title:"", session:"d_close"},
+
+  {id:32, time:"17:00\u201318:00", speaker:"WORKSHOP \u2014 \u201cPitch it forward\u201d - A Science-Communication Workshop",
+   title:"Facilitators: Mariam Kacheishvili, MD, PhDc\u00b9; Aleksandra Nadiradze, MD, PhDc\u00b9\n\u00b9David Tvildiani Medical University. A hands-on workshop teaching the Hook\u2013Problem\u2013So What\u2013Ask structure, with peer practice rounds so every participant leaves with a rehearsed 1-minute pitch of their research.",
+   session:"d_ws"},
 ];
 
 let sb = null;
@@ -569,24 +609,22 @@ function renderFbList() {
 //  SECTIONS — matching participant app structure
 // ════════════════════════════════════════════
 const SECS = [
-  { key:'day1_pre',     label:'Day 1 \u2014 Saturday, 13 June 2026' },
-  { key:'day1_open',    label:'' },
-  { key:'day1_s1_hdr',  label:'' },
-  { key:'day1_s1',      label:'' },
-  { key:'day1_break1',  label:'' },
-  { key:'day1_s2a_hdr', label:'' },
-  { key:'day1_s2a',     label:'' },
-  { key:'day1_lunch',   label:'' },
-  { key:'day1_s2b_hdr', label:'' },
-  { key:'day1_s2b',     label:'' },
-  { key:'day1_close',   label:'' },
-  { key:'day2_ws',      label:'Day 2 \u2014 Sunday, 14 June 2026' },
-  { key:'day2_s3_hdr',  label:'' },
-  { key:'day2_s3',      label:'' },
-  { key:'day2_break',   label:'' },
-  { key:'day2_s3b',     label:'' },
-  { key:'day2_panel',   label:'' },
-  { key:'day2_close',   label:'' },
+  { key:'d_pre',      label:'Sunday, 6 December 2026' },
+  { key:'d_open',     label:'' },
+  { key:'d_nobel',    label:'' },
+  { key:'d_sma',      label:'' },
+  { key:'d_neuro',    label:'' },
+  { key:'d_break1',   label:'' },
+  { key:'d_s1_hdr',   label:'' },
+  { key:'d_s1',       label:'' },
+  { key:'d_lunch',    label:'' },
+  { key:'d_inv2',     label:'' },
+  { key:'d_s2_hdr',   label:'' },
+  { key:'d_s2',       label:'' },
+  { key:'d_post_hdr', label:'' },
+  { key:'d_post',     label:'' },
+  { key:'d_close',    label:'' },
+  { key:'d_ws',       label:'' },
 ];
 
 function getNextAny(fromId) {
@@ -940,5 +978,3 @@ async function downloadFeedbackPDF() {
 </script>
 </body>
 </html>
-HTMLEOF
-echo "Done. $(wc -l < /home/claude/organizer.html) lines"
