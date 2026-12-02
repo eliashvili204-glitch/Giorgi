@@ -136,6 +136,15 @@ body{background:linear-gradient(180deg,#0B1E30 0%,#0F2A42 55%,#164A7A 100%) fixe
 .a-session-title:first-child{border-top:none;padding-top:0;}
 .a-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border);}
 .a-row.a-live{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.5);border-radius:10px;padding:12px 14px;margin:4px -14px;}
+/* FIX: live highlight for keynote & session headers (overrides inline styles) */
+.a-row.a-live.a-keynote,
+.a-row.a-live.a-header{
+  background:rgba(34,197,94,.1)!important;
+  border:1.5px solid rgba(34,197,94,.5)!important;
+}
+.a-row.a-live .a-name,
+.a-row.a-live .a-name span{color:#4ADE80!important;}
+.a-row.a-keynote:not(.a-live) .a-name{color:var(--gold);}
 .a-time{min-width:76px;font-size:11px;font-weight:700;color:var(--gold);flex-shrink:0;padding-top:2px;}
 .a-divl{width:1px;background:var(--border);flex-shrink:0;margin:2px 0;}
 .a-info{flex:1;padding-left:14px;}
@@ -1129,6 +1138,15 @@ function startAudTimer() {
 // ════════════════════════════════════════════
 //  RENDER
 // ════════════════════════════════════════════
+function makeTimerBadge() {
+  const bt = document.createElement('span');
+  bt.className = 'badge badge-timer';
+  bt.id = 'aud-agenda-timer';
+  bt.style.cssText = 'min-width:48px;text-align:center;';
+  bt.textContent = '00:00';
+  return bt;
+}
+
 function render() {
   const cur   = AGENDA.find(a => a.id === currentId);
   const nxt   = getNext(currentId);
@@ -1170,40 +1188,15 @@ function render() {
       frag.appendChild(hd);
     }
     items.forEach(item => {
-      const isCur = item.id === currentId;
-      const isNxt = nxt && item.id === nxt.id;
-      const p2    = item.title ? item.title.split('\n') : [];
-      const row   = document.createElement('div');
+      const isCur  = item.id === currentId;
+      const isLive = isCur && !cdOn;
+      const isNxt  = nxt && item.id === nxt.id;
+      const p2     = item.title ? item.title.split('\n') : [];
+      const row    = document.createElement('div');
 
-      if (item.isOpening) {
-        row.className = 'a-row' + ((isCur && !cdOn) ? ' a-live' : '');
-        const timeEl = document.createElement('div'); timeEl.className = 'a-time'; timeEl.textContent = item.time; row.appendChild(timeEl);
-        const divl = document.createElement('div'); divl.className = 'a-divl'; row.appendChild(divl);
-        const info = document.createElement('div'); info.className = 'a-info';
-        const nameRow = document.createElement('div'); nameRow.className = 'a-name'; nameRow.textContent = item.speaker; info.appendChild(nameRow);
-        const waLabel = document.createElement('div');
-        waLabel.style.cssText = 'font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-top:8px;margin-bottom:3px;';
-        waLabel.textContent = 'Welcome Addresses';
-        info.appendChild(waLabel);
-        (item.welcomeAddresses||[]).forEach(name => {
-          const d = document.createElement('div'); d.className = 'a-sub'; d.style.fontStyle='normal'; d.textContent = name; info.appendChild(d);
-        });
-        const igLabel = document.createElement('div');
-        igLabel.style.cssText = 'font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-top:8px;margin-bottom:3px;';
-        igLabel.textContent = 'Interest Group Leads';
-        info.appendChild(igLabel);
-        const igWrap = document.createElement('div'); igWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;';
-        (item.interestGroups||[]).forEach(g => {
-          const chip = document.createElement('span');
-          chip.style.cssText = 'font-size:10px;font-weight:600;color:var(--navy-text);background:var(--navy-soft);border:1px solid var(--navy-border);border-radius:20px;padding:2px 10px;white-space:nowrap;';
-          chip.textContent = g; igWrap.appendChild(chip);
-        });
-        info.appendChild(igWrap);
-        row.appendChild(info); frag.appendChild(row);
-        return;
-      }
+      // ---------- SESSION HEADER ----------
       if (item.isHeader) {
-        row.className = 'a-row' + ((isCur && !cdOn) ? ' a-live' : '');
+        row.className = 'a-row a-header' + (isLive ? ' a-live' : '');
         row.style.cssText = 'background:var(--navy-soft);border-radius:8px;padding:10px 14px;margin:8px 0 2px;border:1px solid var(--navy-border);';
         const timeEl = document.createElement('div');
         timeEl.className = 'a-time';
@@ -1214,7 +1207,10 @@ function render() {
         const nameRow = document.createElement('div');
         nameRow.className = 'a-name';
         nameRow.style.cssText = 'font-size:12px;font-weight:700;color:var(--navy-text);';
-        nameRow.textContent = item.speaker;
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = item.speaker;
+        nameRow.appendChild(nameSpan);
+        if (isLive) nameRow.appendChild(makeTimerBadge());
         info.appendChild(nameRow);
         if (p2[0]) {
           const s1 = document.createElement('div');
@@ -1228,8 +1224,9 @@ function render() {
         return;
       }
 
+      // ---------- KEYNOTE ----------
       if (item.isKeynote) {
-        row.className = 'a-row' + ((isCur && !cdOn) ? ' a-live' : '');
+        row.className = 'a-row a-keynote' + (isLive ? ' a-live' : '');
         row.style.cssText = 'background:var(--gold-soft);border-radius:10px;padding:12px 14px;margin:8px 0 2px;border:1.5px solid var(--gold-border);';
         const timeEl = document.createElement('div'); timeEl.className = 'a-time'; timeEl.textContent = item.time || ''; row.appendChild(timeEl);
         const divl = document.createElement('div'); divl.className = 'a-divl'; row.appendChild(divl);
@@ -1238,8 +1235,10 @@ function render() {
         kLabel.style.cssText = 'font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.1em;margin-bottom:4px;';
         kLabel.textContent = 'Keynote Address';
         info.appendChild(kLabel);
-        const nameRow = document.createElement('div'); nameRow.className = 'a-name'; nameRow.style.color = 'var(--gold)';
+        const nameRow = document.createElement('div'); nameRow.className = 'a-name';
         const nameSpan = document.createElement('span'); nameSpan.textContent = item.speaker; nameRow.appendChild(nameSpan);
+        if (isLive) nameRow.appendChild(makeTimerBadge());
+        if (isNxt && !cdOn) { const bn = document.createElement('span'); bn.className = 'a-badge-next'; bn.textContent = 'Up next'; nameRow.appendChild(bn); }
         info.appendChild(nameRow);
         const p2k = item.title ? item.title.split('\n') : [];
         if (p2k[0]) { const s1 = document.createElement('div'); s1.className = 'a-sub'; s1.style.fontWeight = '600'; s1.textContent = p2k[0]; info.appendChild(s1); }
@@ -1249,7 +1248,8 @@ function render() {
         return;
       }
 
-      row.className = 'a-row' + ((isCur && !cdOn) ? ' a-live' : '');
+      // ---------- REGULAR ITEM ----------
+      row.className = 'a-row' + (isLive ? ' a-live' : '');
       if (item.time) {
         const timeEl = document.createElement('div'); timeEl.className = 'a-time'; timeEl.textContent = item.time; row.appendChild(timeEl);
         const divl = document.createElement('div'); divl.className = 'a-divl'; row.appendChild(divl);
@@ -1258,14 +1258,7 @@ function render() {
       if (!item.time) info.style.paddingLeft = '0';
       const nameRow = document.createElement('div'); nameRow.className = 'a-name';
       const nameSpan = document.createElement('span'); nameSpan.textContent = item.speaker; nameRow.appendChild(nameSpan);
-      if (isCur && !cdOn) {
-        const bt = document.createElement('span');
-        bt.className = 'badge badge-timer';
-        bt.id = 'aud-agenda-timer';
-        bt.style.cssText = 'min-width:48px;text-align:center;';
-        bt.textContent = '00:00';
-        nameRow.appendChild(bt);
-      }
+      if (isLive) nameRow.appendChild(makeTimerBadge());
       if (isNxt && !cdOn) { const bn = document.createElement('span'); bn.className = 'a-badge-next'; bn.textContent = 'Up next'; nameRow.appendChild(bn); }
       info.appendChild(nameRow);
       if (p2[0] || p2[1]) { const s1 = document.createElement('div'); s1.className = 'a-sub'; s1.textContent = [p2[0], p2[1]].filter(Boolean).join(', '); info.appendChild(s1); }
