@@ -130,7 +130,9 @@ var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var BTN_LABEL = 'Confirm Attendance';
 
 // ═══════════ STATE + ELEMENTS ═══════════
-var isSubmitting = false, bothDone = false, notFound = false, lookupTimer = null, lookupId = 0;
+var isSubmitting = false, bothDone = false, notFound = false, waiting = false,
+    lookupTimer = null, lookupId = 0, waitTimer = null;
+var CHECKOUT_NOTE = 'Check-out is done at the end of the conference.';
 var elBtn = document.getElementById('submit-btn');
 var elEmail = document.getElementById('email-inp');
 var elMsg = document.getElementById('msg');
@@ -142,7 +144,7 @@ var btnOut = document.getElementById('btn-out');
 function showMsg(t, type) { elMsg.textContent = t; elMsg.className = 'msg ' + type; }
 function hideMsg() { elMsg.className = 'msg'; }
 function setHint(t, cls) { elHint.textContent = t || ''; elHint.className = 'hint' + (cls ? ' ' + cls : ''); }
-function updateSubmit() { elBtn.disabled = isSubmitting || bothDone || notFound; }
+function updateSubmit() { elBtn.disabled = isSubmitting || bothDone || notFound || waiting; }
 function setBusy(label) { isSubmitting = true; updateSubmit(); elBtn.innerHTML = '<span class="spinner"></span>' + label; }
 function setIdle() { isSubmitting = false; elBtn.textContent = BTN_LABEL; updateSubmit(); }
 function currentAction() { return btnIn.classList.contains('active') ? 'in' : 'out'; }
@@ -183,19 +185,35 @@ function getState(email) { return rpc('attendance_status', { p_email: email }); 
 function selectAction(a) { btnIn.classList.toggle('active', a === 'in'); btnOut.classList.toggle('active', a === 'out'); }
 
 function applyState(st) {
-  notFound = false;
+  notFound = false; waiting = false;
+  clearTimeout(waitTimer);
+  var wait = Number(st.wait_seconds || 0);
+
   if (st.in && st.out) {
     btnIn.disabled = true; btnOut.disabled = true; selectAction('out'); bothDone = true;
+    setHint('', '');
   } else if (st.in) {
-    btnIn.disabled = true; btnOut.disabled = false; selectAction('out'); bothDone = false;
+    btnIn.disabled = true; selectAction('out'); bothDone = false;
+    setHint(CHECKOUT_NOTE, '');
+    if (wait > 0) {
+      // check-out locked by the server; unlock automatically when time passes
+      waiting = true; btnOut.disabled = true;
+      var email = elEmail.value.trim().toLowerCase();
+      waitTimer = setTimeout(function () {
+        getState(email).then(function (s) { if (s && s.found) applyState(s); }).catch(function () {});
+      }, Math.min(wait * 1000 + 1000, 2147483000));
+    } else {
+      btnOut.disabled = false;
+    }
   } else {
     btnIn.disabled = false; btnOut.disabled = true; selectAction('in'); bothDone = false;
+    setHint('', '');
   }
-  setHint('', '');
   updateSubmit();
 }
 
 function resetState() {
+  waiting = false; clearTimeout(waitTimer);
   notFound = false; bothDone = false;
   btnIn.disabled = false; btnOut.disabled = true; selectAction('in');
   setHint('', '');
@@ -255,6 +273,8 @@ function doMark(email, action) {
           : '✅ Check-out recorded successfully. Thank you for attending!', 'success');
       } else if (res === 'already') {
         showMsg('⚠️ ' + actionLabel(action) + ' was already recorded for this email.', 'info');
+      } else if (res === 'too_early') {
+        showMsg('⏳ Check-out is done at the end of the conference.', 'info');
       } else if (res === 'no_checkin') {
         showMsg('⚠️ Please check in first. Check-out is done at the end of the conference.', 'info');
       } else if (res === 'not_found') {
