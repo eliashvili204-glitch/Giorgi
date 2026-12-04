@@ -57,8 +57,6 @@
   .seg-btn.active:disabled { background:var(--navy); color:#fff; opacity:.45; }
 
   .hint { margin-top:9px; min-height:18px; font-size:11.5px; font-weight:600; line-height:1.5; color:var(--text-soft); }
-  .hint.ok { color:var(--success); }
-  .hint.done { color:var(--blue); }
   .hint.bad { color:var(--warn); }
 
   .submit {
@@ -178,7 +176,7 @@ function rpc(name, body) {
   );
 }
 
-// აბრუნებს {found, in, out}
+// returns {found, in, out}
 function getState(email) { return rpc('attendance_status', { p_email: email }); }
 
 // ═══════════ UI STATE ═══════════
@@ -188,21 +186,19 @@ function applyState(st) {
   notFound = false;
   if (st.in && st.out) {
     btnIn.disabled = true; btnOut.disabled = true; selectAction('out'); bothDone = true;
-    setHint('✔ Check-in and check-out are both recorded. Thank you!', 'done');
   } else if (st.in) {
     btnIn.disabled = true; btnOut.disabled = false; selectAction('out'); bothDone = false;
-    setHint('✔ Check-in recorded. Please return here to check out at the end of the conference.', 'ok');
   } else {
     btnIn.disabled = false; btnOut.disabled = true; selectAction('in'); bothDone = false;
-    setHint('✔ Email found. Check in on arrival, check out at the end of the conference.', 'ok');
   }
+  setHint('', '');
   updateSubmit();
 }
 
 function resetState() {
   notFound = false; bothDone = false;
   btnIn.disabled = false; btnOut.disabled = true; selectAction('in');
-  setHint('Check-in on arrival. Check-out at the end of the conference.', '');
+  setHint('', '');
   updateSubmit();
 }
 
@@ -223,7 +219,6 @@ elEmail.addEventListener('input', function () {
   if (!EMAIL_RE.test(email)) return;
   var myId = lookupId;
   lookupTimer = setTimeout(function () {
-    setHint('Checking status…', '');
     getState(email).then(function (st) {
       if (myId !== lookupId) return;
       if (!st || !st.found) applyNotFound(); else applyState(st);
@@ -248,7 +243,7 @@ function doMark(email, action) {
 
   rpc('attendance_mark', { p_email: email, p_action: action })
   .then(function (res) {
-    // ბაზის რეალური მდგომარეობით განვაახლოთ ღილაკები
+    // refresh buttons from the real database state
     return getState(email).catch(function () { return null; }).then(function (st) {
       setIdle();
       if (st && st.found) applyState(st);
