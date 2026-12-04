@@ -81,13 +81,13 @@ body{background:linear-gradient(180deg,#0B1E30 0%,#0F2A42 55%,#164A7A 100%) fixe
 .ws-card:hover:not(.full) .ws-card-inner{border-color:var(--gold-border);}
 .ws-card.selected .ws-card-inner{border-color:var(--gold);background:var(--gold-soft);}
 .ws-card-top{display:flex;align-items:center;justify-content:space-between;}
-.ws-card-icon{width:44px;height:44px;border-radius:10px;background:var(--navy-soft);border:1px solid var(--navy-border);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--navy-text);flex-shrink:0;}
+.ws-card-icon{width:44px;height:44px;border-radius:10px;background:var(--navy-soft);border:1px solid var(--navy-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy-text);flex-shrink:0;}
 .ws-card-tag{font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.06em;background:var(--gold-soft);border:1px solid var(--gold-border);padding:2px 8px;border-radius:20px;}
 .ws-card-tag.full-tag{color:var(--warn);background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.4);}
 .ws-card-title{font-size:22px;font-weight:800;line-height:1.2;}
 .ws-card-presenter{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;}
 .ws-presenter-name{font-size:12px;font-weight:700;color:var(--gold);line-height:1.4;}
-.ws-presenter-inst{font-size:10px;color:var(--text-faint);font-style:italic;}
+.ws-presenter-inst{font-size:10px;color:var(--text-faint);font-style:italic;line-height:1.5;}
 .ws-requirements{display:flex;flex-direction:column;gap:6px;}
 .ws-req-label{font-size:10px;font-weight:700;color:var(--text-faint);letter-spacing:.08em;}
 .ws-req-items{display:flex;gap:8px;flex-wrap:wrap;}
@@ -136,7 +136,6 @@ body{background:linear-gradient(180deg,#0B1E30 0%,#0F2A42 55%,#164A7A 100%) fixe
 .a-session-title:first-child{border-top:none;padding-top:0;}
 .a-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border);}
 .a-row.a-live{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.5);border-radius:10px;padding:12px 14px;margin:4px -14px;}
-/* FIX: live highlight for keynote & session headers (overrides inline styles) */
 .a-row.a-live.a-keynote,
 .a-row.a-live.a-header{
   background:rgba(34,197,94,.1)!important;
@@ -260,19 +259,19 @@ body{background:linear-gradient(180deg,#0B1E30 0%,#0F2A42 55%,#164A7A 100%) fixe
         <div class="ws-card" id="ws-card-a" onclick="selectWorkshop('a')">
           <div class="ws-card-inner">
             <div class="ws-card-top">
-              <div class="ws-card-icon" id="ws-icon-a">AI</div>
+              <div class="ws-card-icon" id="ws-icon-a">PF</div>
               <div class="ws-card-tag" id="ws-tag-a">Available</div>
             </div>
-            <div class="ws-card-title" id="ws-title-a">AI Literacy for Future Physicians</div>
+            <div class="ws-card-title" id="ws-title-a">&ldquo;Pitch it forward&rdquo; &mdash; A Science-Communication Workshop</div>
             <div class="ws-card-presenter">
-              <span class="ws-presenter-name">Mariam Katcheishvili, MD, PhD(c)</span>
-              <span class="ws-presenter-inst">A hands-on workshop introducing the fundamentals of artificial intelligence through interactive model training. Participants will explore how AI learns from data, the impact of bias and overfitting, and the implications of AI for modern healthcare. No coding experience required.</span>
+              <span class="ws-presenter-name">Mariam Kacheishvili, MD, PhDc &amp; Aleksandra Nadiradze, MD, PhDc</span>
+              <span class="ws-presenter-inst">David Tvildiani Medical University. A hands-on workshop teaching the Hook&ndash;Problem&ndash;So What&ndash;Ask structure, with peer practice rounds so every participant leaves with a rehearsed 1-minute pitch of their research.</span>
             </div>
             <div class="ws-requirements">
-              <div class="ws-req-label">Requirements</div>
+              <div class="ws-req-label">Time &amp; Date</div>
               <div class="ws-req-items">
-                <span class="ws-req-item">Laptop</span>
-                <span class="ws-req-item">Sunglasses</span>
+                <span class="ws-req-item">17:00&ndash;18:00</span>
+                <span class="ws-req-item">6 December 2026</span>
               </div>
             </div>
             <div class="ws-card-footer">
@@ -285,8 +284,8 @@ body{background:linear-gradient(180deg,#0B1E30 0%,#0F2A42 55%,#164A7A 100%) fixe
       <div class="ws-form-wrap" id="ws-form-wrap" style="display:none;">
         <div class="ws-form-card">
           <div class="ws-form-selected">
-            <span class="ws-form-selected-icon" id="ws-form-icon">AI</span>
-            <div><div class="ws-form-selected-label">Selected Workshop</div><div class="ws-form-selected-name" id="ws-form-name">AI Literacy in Medicine</div></div>
+            <span class="ws-form-selected-icon" id="ws-form-icon">PF</span>
+            <div><div class="ws-form-selected-label">Selected Workshop</div><div class="ws-form-selected-name" id="ws-form-name">Pitch it forward</div></div>
             <button class="ws-form-change" onclick="changeWorkshop()">Change &#x2715;</button>
           </div>
           <div class="ws-form-body">
@@ -402,7 +401,12 @@ const CONF_START = new Date('2026-12-06T05:00:00Z'); // 09:00 Tbilisi (UTC+4)
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz325d6tvjltqO2d_dbcDoCYAXEpuYd_K9G3iXW8BB2NNrPei0Sl-OMfS20Kf2aMBu1xg/exec';
 
 const WORKSHOPS = {
-  a: { title: 'AI Literacy for Future Physicians', desc: 'Mariam Katcheishvili, MD, PhD(c), DTMU, Georgia', icon: 'AI', limit: 30 }
+  a: {
+    title: 'Pitch it forward \u2014 A Science-Communication Workshop',
+    desc: 'Mariam Kacheishvili, MD, PhDc; Aleksandra Nadiradze, MD, PhDc, DTMU',
+    icon: 'PF',
+    limit: 30
+  }
 };
 
 // ════════════════════════════════════════════
@@ -511,7 +515,7 @@ const AGENDA = [
    title:"Facilitators: Mariam Kacheishvili, MD, PhDc¹; Aleksandra Nadiradze, MD, PhDc¹\n\n¹David Tvildiani Medical University. A hands-on workshop teaching the Hook–Problem–So What–Ask structure, with peer practice rounds so every participant leaves with a rehearsed 1-minute pitch of their research.",
    session:"d_ws"},
 ];
-  
+
 // ════════════════════════════════════════════
 //  STATE
 // ════════════════════════════════════════════
@@ -630,7 +634,7 @@ async function initWorkshop() {
   await loadWorkshopCounts();
   const storedKey   = localStorage.getItem('syssa_workshop_key_' + currentEpoch);
   const storedEmail = localStorage.getItem('syssa_workshop_email');
-  if (storedKey && storedEmail) {
+  if (storedKey && storedEmail && WORKSHOPS[storedKey]) {
     workshopRegistered = storedKey;
     participantEmail   = storedEmail;
     showWorkshopSuccess(storedKey, storedEmail);
@@ -809,7 +813,7 @@ function showWorkshopSuccess(key, email) {
   document.getElementById('ws-form-wrap').style.display = 'none';
   const s = document.getElementById('ws-success');
   s.style.display = 'flex'; s.style.flexDirection = 'column'; s.style.alignItems = 'center';
-  document.getElementById('ws-success-sub').textContent = w.title + ' \u00b7 ' + email;
+  document.getElementById('ws-success-sub').textContent = w.title + ' \u00b7 17:00\u201318:00 \u00b7 ' + email;
   loadWorkshopCounts().then(() => {
     const left = Math.max(0, w.limit - workshopCounts[key]);
     document.getElementById('ws-success-seats').textContent = left > 0
@@ -1085,30 +1089,28 @@ function startApp() {
     }, async () => {
       await loadWorkshopCounts();
       updateSeatsUI();
-      const s = document.getElementById('ws-success');
-      if (s && s.style.display !== 'none' && workshopRegistered) {
-        const w = WORKSHOPS[workshopRegistered];
-        const left = Math.max(0, w.limit - workshopCounts[workshopRegistered]);
-        document.getElementById('ws-success-seats').textContent = left > 0
-          ? left + ' seat' + (left === 1 ? '' : 's') + ' remaining' : 'Workshop is now full';
-      }
+      refreshSuccessSeats();
     }).subscribe();
 
   setInterval(async () => {
     await loadWorkshopCounts();
     updateSeatsUI();
-    const s = document.getElementById('ws-success');
-    if (s && s.style.display !== 'none' && workshopRegistered) {
-      const w = WORKSHOPS[workshopRegistered];
-      const left = Math.max(0, w.limit - workshopCounts[workshopRegistered]);
-      document.getElementById('ws-success-seats').textContent = left > 0
-        ? left + ' seat' + (left === 1 ? '' : 's') + ' remaining' : 'Workshop is now full';
-    }
+    refreshSuccessSeats();
   }, 10000);
 
   render();
   startAudTimer();
   loadChatHistory();
+}
+
+function refreshSuccessSeats() {
+  const s = document.getElementById('ws-success');
+  if (s && s.style.display !== 'none' && workshopRegistered && WORKSHOPS[workshopRegistered]) {
+    const w = WORKSHOPS[workshopRegistered];
+    const left = Math.max(0, w.limit - workshopCounts[workshopRegistered]);
+    document.getElementById('ws-success-seats').textContent = left > 0
+      ? left + ' seat' + (left === 1 ? '' : 's') + ' remaining' : 'Workshop is now full';
+  }
 }
 
 // ════════════════════════════════════════════
@@ -1373,7 +1375,7 @@ Key FAQ:
 - WiFi/room issues: direct to on-site organizing team.
 - Platform created by Giorgi Eliashvili.
 - Working language: English.
-- Workshop: "AI Literacy for Future Physicians" by Mariam Katcheishvili, MD, PhD(c), DTMU. Requirements: laptop and sunglasses. 30 seats. 10:00–10:30.
+- Workshop: "Pitch it forward" — A Science-Communication Workshop, facilitated by Mariam Kacheishvili, MD, PhDc and Aleksandra Nadiradze, MD, PhDc (David Tvildiani Medical University). It teaches the Hook–Problem–So What–Ask structure with peer practice rounds, and every participant leaves with a rehearsed 1-minute pitch of their research. Time: 17:00–18:00, right after the closing of the conference. 30 seats, registration with email in this app. No special equipment required.
 
 Rules: Reply directly, no filler phrases. No markdown bold or headers. Max 1–2 sentences. Max 1–2 emojis. CRITICAL: reply in the exact same language as the user — Georgian question = Georgian answer, English = English.`;
 }
