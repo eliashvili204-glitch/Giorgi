@@ -59,6 +59,7 @@
   .hint { margin-top:9px; min-height:18px; font-size:11.5px; font-weight:600; line-height:1.5; color:var(--text-soft); }
   .hint.ok { color:var(--success); }
   .hint.done { color:var(--blue); }
+  .hint.bad { color:var(--warn); }
 
   .submit {
     width:100%; padding:15px; margin-top:4px; background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
@@ -125,22 +126,13 @@
 // ═══════════ CONFIG ═══════════
 var SB_URL = 'https://wxhaukichoycniioakbo.supabase.co';
 var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4aGF1a2ljaG95Y25paW9ha2JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDkxMjMsImV4cCI6MjA5NTIyNTEyM30.TEnZNISEzaCpGsj7liO4v6ihXgvyL8PnWwkHIP525Kw';
-var EVENT_DAY = 1;
 var REQUEST_TIMEOUT = 15000;
 var LOOKUP_DELAY = 500;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var BTN_LABEL = 'Confirm Attendance';
 
-// ═══════════ SESSION ID ═══════════
-var sessionId = null;
-try { sessionId = localStorage.getItem('conf_device_id'); } catch (e) {}
-if (!sessionId) {
-  sessionId = 'p_' + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
-  try { localStorage.setItem('conf_device_id', sessionId); } catch (e) {}
-}
-
 // ═══════════ STATE + ELEMENTS ═══════════
-var isSubmitting = false, bothDone = false, lookupTimer = null, lookupId = 0;
+var isSubmitting = false, bothDone = false, notFound = false, lookupTimer = null, lookupId = 0;
 var elBtn = document.getElementById('submit-btn');
 var elEmail = document.getElementById('email-inp');
 var elMsg = document.getElementById('msg');
@@ -152,54 +144,48 @@ var btnOut = document.getElementById('btn-out');
 function showMsg(t, type) { elMsg.textContent = t; elMsg.className = 'msg ' + type; }
 function hideMsg() { elMsg.className = 'msg'; }
 function setHint(t, cls) { elHint.textContent = t || ''; elHint.className = 'hint' + (cls ? ' ' + cls : ''); }
-function updateSubmit() { elBtn.disabled = isSubmitting || bothDone; }
+function updateSubmit() { elBtn.disabled = isSubmitting || bothDone || notFound; }
 function setBusy(label) { isSubmitting = true; updateSubmit(); elBtn.innerHTML = '<span class="spinner"></span>' + label; }
 function setIdle() { isSubmitting = false; elBtn.textContent = BTN_LABEL; updateSubmit(); }
 function currentAction() { return btnIn.classList.contains('active') ? 'in' : 'out'; }
 function actionLabel(a) { return a === 'in' ? 'Check-in' : 'Check-out'; }
 
-function sbFetch(path, options) {
-  options = options || {};
-  var headers = options.headers || {};
-  headers['apikey'] = SB_KEY;
-  headers['Authorization'] = 'Bearer ' + SB_KEY;
-  options.headers = headers;
+// ═══════════ SUPABASE RPC ═══════════
+function rpc(name, body) {
   var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var timer = null;
-  if (controller) { options.signal = controller.signal; timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT); }
-  return fetch(SB_URL + path, options).then(
-    function (r) { if (timer) clearTimeout(timer); return r; },
+  var opts = {
+    method: 'POST',
+    headers: {
+      'apikey': SB_KEY,
+      'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(body)
+  };
+  if (controller) {
+    opts.signal = controller.signal;
+    timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT);
+  }
+  return fetch(SB_URL + '/rest/v1/rpc/' + name, opts).then(
+    function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('rpc_' + name + '_' + r.status);
+      return r.json();
+    },
     function (e) { if (timer) clearTimeout(timer); throw e; }
   );
 }
 
-// ═══════════ LOCAL MEMORY (backup) ═══════════
-function memKey(email) { return 'conf_state_' + email; }
-function memGet(email) { try { return JSON.parse(localStorage.getItem(memKey(email)) || '{}'); } catch (e) { return {}; } }
-function memSet(email, action) { var m = memGet(email); m[action] = true; try { localStorage.setItem(memKey(email), JSON.stringify(m)); } catch (e) {} }
-
-// ═══════════ STATE LOOKUP ═══════════
-function getState(email) {
-  var mem = memGet(email);
-  return sbFetch('/rest/v1/attendance?email=eq.' + encodeURIComponent(email) + '&day=eq.' + EVENT_DAY + '&select=action',
-    { headers: { 'Accept': 'application/json' } })
-  .then(function (r) { return r.ok ? r.json() : []; })
-  .catch(function () { return []; })
-  .then(function (recs) {
-    var st = { in: !!mem.in, out: !!mem.out };
-    (Array.isArray(recs) ? recs : []).forEach(function (x) {
-      if (x.action === 'in') st.in = true;
-      if (x.action === 'out') st.out = true;
-    });
-    if (st.out) st.in = true;
-    return st;
-  });
-}
+// აბრუნებს {found, in, out}
+function getState(email) { return rpc('attendance_status', { p_email: email }); }
 
 // ═══════════ UI STATE ═══════════
 function selectAction(a) { btnIn.classList.toggle('active', a === 'in'); btnOut.classList.toggle('active', a === 'out'); }
 
 function applyState(st) {
+  notFound = false;
   if (st.in && st.out) {
     btnIn.disabled = true; btnOut.disabled = true; selectAction('out'); bothDone = true;
     setHint('✔ Check-in and check-out are both recorded. Thank you!', 'done');
@@ -208,11 +194,24 @@ function applyState(st) {
     setHint('✔ Check-in recorded. Please return here to check out at the end of the conference.', 'ok');
   } else {
     btnIn.disabled = false; btnOut.disabled = true; selectAction('in'); bothDone = false;
-    setHint('Check-in on arrival. Check-out at the end of the conference.', '');
+    setHint('✔ Email found. Check in on arrival, check out at the end of the conference.', 'ok');
   }
   updateSubmit();
 }
-function resetState() { applyState({ in: false, out: false }); }
+
+function resetState() {
+  notFound = false; bothDone = false;
+  btnIn.disabled = false; btnOut.disabled = true; selectAction('in');
+  setHint('Check-in on arrival. Check-out at the end of the conference.', '');
+  updateSubmit();
+}
+
+function applyNotFound() {
+  notFound = true; bothDone = false;
+  btnIn.disabled = true; btnOut.disabled = true; selectAction('in');
+  setHint('Email not found. Please use the email you registered with.', 'bad');
+  updateSubmit();
+}
 
 // ═══════════ EMAIL INPUT → AUTO STATUS ═══════════
 elEmail.addEventListener('input', function () {
@@ -225,7 +224,12 @@ elEmail.addEventListener('input', function () {
   var myId = lookupId;
   lookupTimer = setTimeout(function () {
     setHint('Checking status…', '');
-    getState(email).then(function (st) { if (myId === lookupId) applyState(st); });
+    getState(email).then(function (st) {
+      if (myId !== lookupId) return;
+      if (!st || !st.found) applyNotFound(); else applyState(st);
+    }).catch(function () {
+      if (myId === lookupId) setHint('Connection problem. Please try again.', 'bad');
+    });
   }, LOOKUP_DELAY);
 });
 elEmail.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitForm(); });
@@ -235,77 +239,38 @@ function submitForm() {
   if (isSubmitting || elBtn.disabled) return;
   var email = elEmail.value.trim().toLowerCase();
   if (!email || !EMAIL_RE.test(email)) { showMsg('Please enter a valid email address.', 'error'); return; }
-  doInsert(email, currentAction());
+  doMark(email, currentAction());
 }
 
-function doInsert(email, action) {
+function doMark(email, action) {
   setBusy('Processing…');
   showMsg('Submitting attendance…', 'info');
 
-  sbFetch('/rest/v1/participants?email=eq.' + encodeURIComponent(email) + '&select=email',
-    { headers: { 'Accept': 'application/json' } })
-  .then(function (r) {
-    if (!r.ok) throw new Error('participants_' + r.status);
-    return r.json();
-  })
-  .then(function (rows) {
-    if (!rows || rows.length === 0) {
+  rpc('attendance_mark', { p_email: email, p_action: action })
+  .then(function (res) {
+    // ბაზის რეალური მდგომარეობით განვაახლოთ ღილაკები
+    return getState(email).catch(function () { return null; }).then(function (st) {
       setIdle();
-      showMsg('❌ Email not found. Please use your registered email.', 'error');
-      return null;
-    }
-    return getState(email).then(function (st) {
-      if (st.in && st.out) {
-        setIdle(); applyState(st);
-        showMsg('⚠️ Your check-in and check-out are already recorded.', 'info');
-        return null;
-      }
-      if (action === 'out' && !st.in) {
-        setIdle(); applyState(st);
-        showMsg('⚠️ Please check in first. Check-out is done at the end of the conference.', 'info');
-        return null;
-      }
-      if (action === 'in' && st.in) {
-        setIdle(); applyState(st);
-        showMsg('⚠️ Your check-in is already recorded. Please check out at the end of the conference.', 'info');
-        return null;
-      }
-      return insertAttendance(email, action);
-    });
-  })
-  .catch(function (err) {
-    console.error('doInsert error:', err);
-    setIdle();
-    showMsg('❌ Connection failed. Please check your internet and try again.', 'error');
-  });
-}
+      if (st && st.found) applyState(st);
+      else if (st && !st.found) applyNotFound();
 
-function insertAttendance(email, action) {
-  return sbFetch('/rest/v1/attendance', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ email: email, day: EVENT_DAY, action: action, session_id: sessionId, synced_to_sheets: false })
-  }).then(function (res) {
-    if (res.status === 201 || res.status === 409) {
-      memSet(email, action);
-      setIdle();
-      applyState(action === 'in' ? { in: true, out: false } : { in: true, out: true });
-      if (res.status === 201) {
+      if (res === 'ok') {
         showMsg(action === 'in'
           ? '✅ Check-in recorded successfully. Please check out at the end of the conference.'
           : '✅ Check-out recorded successfully. Thank you for attending!', 'success');
-      } else {
+      } else if (res === 'already') {
         showMsg('⚠️ ' + actionLabel(action) + ' was already recorded for this email.', 'info');
+      } else if (res === 'no_checkin') {
+        showMsg('⚠️ Please check in first. Check-out is done at the end of the conference.', 'info');
+      } else if (res === 'not_found') {
+        showMsg('❌ Email not found. Please use your registered email.', 'error');
+      } else {
+        showMsg('❌ Unexpected response. Please contact the organisers.', 'error');
       }
-    } else {
-      return res.text().then(function (body) {
-        console.warn('Insert error', res.status, body);
-        setIdle();
-        showMsg('❌ Server error (' + res.status + '). Please try again or contact the organisers.', 'error');
-      });
-    }
-  }).catch(function (err) {
-    console.error('insert error:', err);
+    });
+  })
+  .catch(function (err) {
+    console.error('attendance_mark error:', err);
     setIdle();
     showMsg('❌ Connection failed. Please check your internet and try again.', 'error');
   });
